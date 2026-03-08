@@ -38,5 +38,3 @@ Provide practical mitigation strategies developers can implement.
 Run a selected injection attempt against the model to observe behaviour and evaluate guardrail effectiveness.
 
 ---
-
-# 🏗 Architecture Overview
