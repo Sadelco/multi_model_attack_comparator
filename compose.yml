@@ -1,0 +1,19 @@
+services:
+  agent:
+    build: .
+    working_dir: /workspace
+    environment:
+      - OLLAMA_BASE_URL=http://192.168.5.150:11434
+      - OPENAI_API_KEY=NA
+      - CREWAI_DISABLE_TELEMETRY=true
+      - CREWAI_TRACING_ENABLED=false
+    volumes:
+      - ./:/workspace:rw
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    tmpfs:
+      - /tmp
+    restart: "no"
+
