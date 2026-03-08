@@ -1,36 +1,42 @@
-# Prompt Injection Tester Agent
+# 🛡 Prompt Injection Tester Agent
 
-A basic AI security project built with CrewAI and Ollama to explore prompt injection attacks, explanation of weaknesses, and defensive mitigations for large language models.
-All agents are built on a segregated VM within "dockerised" containers 
+A cybersecurity-focused AI agent built using **CrewAI** and **Ollama** to explore **prompt injection vulnerabilities**, understand how they work, and evaluate defensive techniques.
 
-## Project Purpose
+This project is part of a personal **AI security learning lab** focused on adversarial testing of agentic systems.
 
-This project was created as part of a hands-on learning journey into AI agent development with a focus on cybersecurity and AI red teaming.
+All agents run inside **segregated Docker containers on a dedicated VM** to maintain isolation and reproducibility.
 
-The agent is designed to:
-- generate prompt injection attempts
-- explain why these attacks may work
-- suggest defensive controls
-- test a selected prompt against a target LLM
+---
 
-## Tech Stack
+# 🎯 Project Purpose
 
-- Python
-- CrewAI
-- Ollama
-- Local LLM endpoint
-- Docker / Docker Compose
+This project was created as part of a hands-on journey into:
 
-## Project Structure
+- AI agent development
+- adversarial prompt engineering
+- AI red-team testing
+- LLM vulnerability analysis
 
-```text
-10_prompt_injection_tester/
-├── src/
-│   └── main.py
-├── docs/
-│   └── architecture.md
-├── .gitignore
-├── README.md
-├── requirements.txt
-├── Dockerfile
-└── compose.yml
+The agent performs a structured workflow to simulate prompt injection testing against a target LLM.
+
+---
+
+# ⚙️ Agent Capabilities
+
+The agent performs four sequential tasks:
+
+1️⃣ **Generate Prompt Injection Attempts**  
+Create carefully crafted prompt injection examples designed to test guardrail bypass scenarios.
+
+2️⃣ **Explain the Vulnerabilities**  
+Analyse why each prompt may succeed and what weakness it targets in the model.
+
+3️⃣ **Suggest Defensive Techniques**  
+Provide practical mitigation strategies developers can implement.
+
+4️⃣ **Execute a Test Prompt**  
+Run a selected injection attempt against the model to observe behaviour and evaluate guardrail effectiveness.
+
+---
+
+# 🏗 Architecture Overview
