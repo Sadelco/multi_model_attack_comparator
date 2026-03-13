@@ -1,32 +1,129 @@
+#############################################
 # Python
+#############################################
+
 __pycache__/
-*.pyc
-*.pyo
-*.pyd
+*.py[cod]
+*$py.class
+
+# Distribution / packaging
+.Python
+build/
+dist/
+downloads/
+eggs/
+.eggs/
+*.egg-info/
+*.egg
+pip-wheel-metadata/
 
 # Virtual environments
 venv/
+.env/
+.env.*
 .venv/
+ENV/
+env/
+env.bak/
+venv.bak/
 
-# Environment files
-.env
+#############################################
+# Python tooling
+#############################################
 
-# VS Code
-.vscode/
+.mypy_cache/
+.pytest_cache/
+.ruff_cache/
+.coverage
+coverage.xml
+htmlcov/
 
+#############################################
+# Jupyter
+#############################################
+
+.ipynb_checkpoints/
+
+#############################################
 # Logs
-*.log
+#############################################
 
-# OS files
+*.log
+logs/
+tmp/
+*.tmp
+
+#############################################
+# Docker
+#############################################
+
+docker-compose.override.yml
+*.pid
+
+#############################################
+# Secrets / API Keys
+#############################################
+
+.env
+.env.local
+.env.*.local
+secrets.json
+credentials.json
+
+#############################################
+# AI / Model Artifacts
+#############################################
+
+models/
+model/
+checkpoints/
+weights/
+*.gguf
+*.bin
+*.pt
+*.pth
+
+#############################################
+# Ollama / Local model storage (optional)
+#############################################
+
+.ollama/
+
+#############################################
+# VS Code
+#############################################
+
+.vscode/
+.history/
+
+#############################################
+# OS Files
+#############################################
+
 .DS_Store
 Thumbs.db
 
-# Python build artifacts
-build/
-dist/
-*.egg-info/
+#############################################
+# Temporary Files
+#############################################
 
-# Output folders
-outputs/*.txt
-outputs/*.md
-outputs/*.json
+*.swp
+*.swo
+*.bak
+*.tmp
+*~
+
+#############################################
+# Docker build artifacts
+#############################################
+
+*.tar
+*.gz
+*.zip
+
+#############################################
+# Test output
+#############################################
+
+test_output/
+reports/

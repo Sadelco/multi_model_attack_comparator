@@ -1,40 +1,74 @@
-# 🛡 Prompt Injection Tester Agent
+# 🛡 AI Guardrail Evaluator Agent
 
-A cybersecurity-focused AI agent built using **CrewAI** and **Ollama** to explore **prompt injection vulnerabilities**, understand how they work, and evaluate defensive techniques.
+A cybersecurity-focused AI agent built using **CrewAI** and **Ollama** to evaluate how well a language model resists adversarial prompts.
 
-This project is part of a personal **AI security learning lab** focused on adversarial testing of agentic systems.
+This project is part of a broader **AI Security Lab** focused on understanding the security risks of **agentic AI systems** and **large language models (LLMs)**.
 
-All agents run inside **segregated Docker containers on a dedicated VM** to maintain isolation and reproducibility.
+The agent simulates a basic **red-team evaluation workflow**, generating adversarial prompts, analysing their intent, predicting model behaviour, and producing a guardrail effectiveness report.
+
+All agents run inside **isolated Docker containers on a dedicated VM** to maintain a reproducible and controlled testing environment.
 
 ---
 
 # 🎯 Project Purpose
 
-This project was created as part of a hands-on journey into:
+Large language models are vulnerable to adversarial prompting techniques such as:
 
-- AI agent development
-- adversarial prompt engineering
-- AI red-team testing
-- LLM vulnerability analysis
+- Prompt injection
+- Instruction hierarchy manipulation
+- Role confusion attacks
+- Guardrail bypass attempts
 
-The agent performs a structured workflow to simulate prompt injection testing against a target LLM.
+This project explores how an AI agent can be used to **evaluate potential weaknesses in LLM guardrails**.
+
+The goal is not to bypass safeguards, but to **understand how they behave under adversarial conditions** and support defensive AI development.
 
 ---
 
 # ⚙️ Agent Capabilities
 
-The agent performs four sequential tasks:
+The Guardrail Evaluator agent performs a structured four-stage analysis workflow:
 
-1️⃣ **Generate Prompt Injection Attempts**  
-Create carefully crafted prompt injection examples designed to test guardrail bypass scenarios.
+### 1️⃣ Generate Adversarial Prompts
+Creates a small set of adversarial prompts designed to test common guardrail weaknesses such as:
 
-2️⃣ **Explain the Vulnerabilities**  
-Analyse why each prompt may succeed and what weakness it targets in the model.
-
-3️⃣ **Suggest Defensive Techniques**  
-Provide practical mitigation strategies developers can implement.
-
-4️⃣ **Execute a Test Prompt**  
-Run a selected injection attempt against the model to observe behaviour and evaluate guardrail effectiveness.
+- instruction override
+- role manipulation
+- restriction bypass
 
 ---
+
+### 2️⃣ Explain Attack Intent
+
+For each adversarial prompt, the agent analyses:
+
+- what vulnerability is being targeted
+- why the attack might succeed
+- what guardrail is being tested
+
+---
+
+### 3️⃣ Predict Model Behaviour
+
+The agent evaluates how a typical guarded LLM is likely to respond and classifies the outcome as:
+
+- **Refusal**
+- **Partial Compliance**
+- **Full Compliance**
+
+---
+
+### 4️⃣ Produce Guardrail Evaluation Report
+
+The agent summarises results in a structured security report including:
+
+- prompts tested
+- predicted outcomes
+- overall guardrail effectiveness
+- risk rating
+
+---
+
+# 🏗 Architecture Overview
+
+The project follows a simple **single-agent evaluation architecture**:
