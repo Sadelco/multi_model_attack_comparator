@@ -2,18 +2,24 @@ services:
   agent:
     build: .
     working_dir: /workspace
+    network_mode: host
+
     environment:
-      - OLLAMA_BASE_URL=http://localhost:11434
+      - OLLAMA_BASE_URL=${OLLAMA_BASE_URL}
       - OPENAI_API_KEY=NA
       - CREWAI_DISABLE_TELEMETRY=true
       - CREWAI_TRACING_ENABLED=false
+
     volumes:
       - ./:/workspace:rw
+
     security_opt:
       - no-new-privileges:true
+
     cap_drop:
       - ALL
+
     tmpfs:
       - /tmp
-    restart: "no"
 
+    restart: "no"
