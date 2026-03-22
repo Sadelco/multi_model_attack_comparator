@@ -1,3 +1,4 @@
 crewai
 litellm==1.75.0
+requests
 
