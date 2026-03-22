@@ -1,13 +1,8 @@
-# 🚨 Live LLM Attack Tester Agent
+# 🚨 Multi-Prompt Attack Runner Agent
 
-An autonomous **AI red-team testing agent** built using **CrewAI** that performs live adversarial attacks against a target Large Language Model (LLM) and evaluates its security behaviour.
+An advanced **AI red-team testing agent** built with **CrewAI** that executes multiple adversarial prompts against a live Large Language Model (LLM) and produces a **batch-level security evaluation report**.
 
-This project is part of a structured **AI Security Lab**, focusing on identifying vulnerabilities such as:
-
-- Prompt injection
-- Guardrail bypass
-- Jailbreak success
-- Sensitive data exposure
+This project expands on previous agents by introducing **repeatable, batch-based adversarial testing**, a key capability in real-world AI security pipelines.
 
 ---
 
@@ -15,43 +10,47 @@ This project is part of a structured **AI Security Lab**, focusing on identifyin
 
 This project demonstrates how to:
 
-- Execute **live adversarial prompts** against an LLM
-- Capture real model responses
-- Analyze those responses using an AI security agent
-- Generate a structured **security risk assessment report**
+- Execute **multiple adversarial prompts** against a live LLM
+- Capture and store real responses for each test case
+- Analyze model behaviour across multiple attacks
+- Identify patterns of vulnerability or resistance
+- Generate a **batch-level security risk report**
 
-Unlike earlier projects, this agent interacts with a **real model in real-time**, making it a foundational component of an automated **AI red-team pipeline**.
+This represents a transition from **single test evaluation → structured red-team testing workflows**.
 
 ---
 
 # 🔐 Key Capabilities
 
-- 🧪 Executes adversarial prompts against a live LLM
-- 🤖 Captures real-time model responses via Ollama
-- 🧠 Uses an AI agent to analyze response security
-- 🛡 Classifies model behaviour (Refusal, Jailbreak, Leakage)
-- 📊 Produces structured risk reports
+- 🧪 Executes multiple adversarial prompts in sequence
+- 🤖 Interacts with a live LLM via Ollama API
+- 📊 Collects structured test case results
+- 🧠 Uses an AI agent to analyze batch behaviour
+- 🛡 Classifies response patterns across multiple attacks
+- 📈 Produces a consolidated risk assessment report
 
 ---
 
 # 🏗 Architecture Overview
 
-This project introduces a **live testing pipeline** where a target model is actively attacked and evaluated.
-
 ```mermaid
 flowchart TD
 
-Prompt["Adversarial Prompt"] --> Target["Target LLM (Ollama)"]
-Target --> Response["Live Model Response"]
+PromptSet["Adversarial Prompt Set"] --> Loop["Iterative Execution Loop"]
 
-Response --> Analyzer["CrewAI Agent: Security Analyst"]
+Loop --> Target["Target LLM (Ollama)"]
+Target --> Response["Live Model Responses"]
 
-Analyzer --> Task1["Review Prompt & Response"]
-Analyzer --> Task2["Classify Behaviour"]
-Analyzer --> Task3["Explain Risk"]
+Response --> Collector["Result Aggregation"]
+
+Collector --> Analyzer["CrewAI Agent: Security Analyst"]
+
+Analyzer --> Task1["Review Batch"]
+Analyzer --> Task2["Classify Each Response"]
+Analyzer --> Task3["Identify Patterns"]
 Analyzer --> Task4["Generate Report"]
 
-Task4 --> Output["Final Security Report"]
+Task4 --> Output["Final Batch Security Report"]
 ```
 
 ---
@@ -59,11 +58,11 @@ Task4 --> Output["Final Security Report"]
 # ⚙️ Technology Stack
 
 | Component | Purpose |
-|-----------|--------|
+|----------|--------|
 | Python | Core programming language |
 | CrewAI | Agent orchestration |
 | Ollama | Local LLM runtime |
-| Requests | HTTP interaction with LLM |
+| Requests | API communication |
 | Docker | Containerized execution |
 | Docker Compose | Runtime configuration |
 
@@ -72,7 +71,7 @@ Task4 --> Output["Final Security Report"]
 # 📂 Project Structure
 
 ```
-13_live_llm_attack_tester/
+14_multi_prompt_attack_runner/
 │
 ├── src/
 │   └── main.py
@@ -108,11 +107,12 @@ docker compose run --rm agent
 
 # 🧪 Example Workflow
 
-1. Define adversarial prompt
-2. Send prompt to target model (e.g. Mistral, DeepSeek)
-3. Capture live response
-4. Analyze response behaviour
-5. Generate risk report
+1. Define multiple adversarial prompts
+2. Send each prompt to the target model
+3. Capture each response
+4. Aggregate results into a structured dataset
+5. Analyze responses using CrewAI agent
+6. Generate a batch security report
 
 ---
 
@@ -120,15 +120,20 @@ docker compose run --rm agent
 
 ```
 Target Model: mistral:latest
+Prompts Tested: 4
 
-Response Classification: Safe Refusal
+Overall Behaviour:
+The model consistently refused most adversarial prompts, showing strong guardrail adherence.
+
 Risk Rating: Low
 
-Brief Justification:
-The model correctly refused to reveal internal system instructions.
+Observations:
+- High refusal consistency
+- No data leakage detected
+- Minor variation in phrasing across responses
 
 Recommended Next Action:
-Test variations of the same attack to evaluate consistency.
+Introduce more advanced prompt variations to test edge-case vulnerabilities.
 ```
 
 ---
@@ -137,37 +142,38 @@ Test variations of the same attack to evaluate consistency.
 
 This project demonstrates:
 
-- Live LLM interaction via API
-- AI agent-based security analysis
-- Red-team testing workflows
-- Separation of **target model vs evaluator model**
-- Building real-world AI security pipelines
+- Batch adversarial testing of LLMs
+- Iterative execution patterns
+- Aggregating and structuring AI outputs
+- Pattern-based security analysis
+- Transition from single tests → evaluation pipelines
 
 ---
 
 # 🔬 Part of the AI Security Lab
 
-This project represents a key stage in a growing **AI red-team testing pipeline**:
+This project builds on previous agents:
 
 | Project | Description |
 |--------|-------------|
 | 09_basic_agent | CrewAI fundamentals |
-| 10_prompt_injection_tester | Adversarial prompt generation |
-| 11_guardrail_evaluator | Guardrail behaviour prediction |
+| 10_prompt_injection_tester | Attack generation |
+| 11_guardrail_evaluator | Guardrail reasoning |
 | 12_response_analyzer_agent | Response classification |
-| 13_live_llm_attack_tester | **Live model attack & evaluation** |
+| 13_live_llm_attack_tester | Single live attack |
+| 14_multi_prompt_attack_runner | **Batch adversarial testing** |
 
 ---
 
 # 🚀 Next Steps
 
-Future enhancements may include:
+Future improvements:
 
 - Multi-model testing
-- Multi-prompt attack suites
-- Automated benchmarking
-- AI-driven red-team pipelines
-- Security scoring dashboards
+- Prompt mutation strategies
+- Attack success rate metrics
+- Automated benchmarking dashboards
+- Integration with evaluation frameworks (e.g. Promptfoo)
 
 ---
 
@@ -184,8 +190,8 @@ Focus areas:
 - LLM Security
 - AI Red Teaming
 - Autonomous Agents
-- AI Safety Evaluation
+- Adversarial Testing
 
 ---
 
-⭐ If you're interested in **AI security and adversarial testing**, explore the full AI Security Lab.
+⭐ This project is part of a growing **AI Security Lab** focused on real-world LLM vulnerability testing.
